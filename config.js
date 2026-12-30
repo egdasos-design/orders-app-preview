@@ -1,0 +1,1 @@
+window.DASOS_CFG = {};
