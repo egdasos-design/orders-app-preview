@@ -191,58 +191,65 @@ body[data-role=emb] .tabs,body[data-role=emb] #hd-set{display:none!important}
 <div id="v-new">
 <div id="slot-new">
 <div id="box" data-pm="0">
-<div class="card"><h2>بيانات العميل</h2>
+<details class="acc" open><summary>👤 العميل</summary><div>
+<div class="card">
 <div class="row"><div><label>اسم العميل</label><input id="cn"></div><div><label>الموبايل</label><input id="cp" type="tel" inputmode="tel"></div></div>
 <div style="margin-top:10px"><label>انستجرام العميل (اسم المستخدم)</label><input id="ig" placeholder="@username" dir="ltr" autocapitalize="off" autocomplete="off" style="text-align:left"></div>
-<div style="margin-top:10px"><label>الطلب (النوع، التفاصيل…)</label><input id="co"></div>
-<div style="margin-top:10px"><label>القطع (المقاس واللون لكل هودي)</label><div id="pcs"></div><button class="add" id="pc-add" type="button" style="margin-top:6px">＋ هودي تاني</button></div><div hidden><div class="row" style="margin-top:10px"><div><label>المقاس (اختياري)</label><select id="sz"><option value="">— بدون —</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></div><div><label>اللون</label><input id="cl" list="clist2" placeholder="مثال: أسود"><datalist id="clist2"><option value="أسود"><option value="زيتي"><option value="باذنجاني"><option value="بيج"><option value="أبيض"><option value="رمادي"><option value="كحلي"><option value="أحمر"></datalist></div></div></div>
 <div style="margin-top:10px"><label>العنوان (المحافظة، المنطقة، الشارع…)</label><input id="ca"></div>
-<div class="row" style="margin-top:10px"><div><label>تاريخ الطلب</label><input id="cd" type="date"></div><div id="stbox" hidden><label>الحالة</label><select id="cs"></select></div></div>
-<label class="cfl"><input id="cfm" type="checkbox"><span>✅ مؤكد: العميل دفع ديبوزيت وبدأنا التنفيذ</span></label>
-<div class="sub">الاستلام المتوقع (أسبوع لـ ٣ أسابيع): من <b id="cf">-</b> إلى <b id="ct">-</b></div></div>
+</div></details>
 
-<div class="card"><h2>عدد القطع</h2><div class="row"><div><label>عدد القطع (بيتحسب من القطع اللي فوق)</label><input id="qty" type="number" inputmode="decimal" readonly></div></div></div>
+<details class="acc"><summary>👕 الطلب</summary><div>
+<div class="card">
+<div><label>الطلب (النوع، التفاصيل…)</label><input id="co"></div>
+<div style="margin-top:10px"><label>القطع (المقاس واللون لكل هودي)</label><div id="pcs"></div><button class="add" id="pc-add" type="button" style="margin-top:6px">＋ هودي تاني</button></div>
+<div hidden><div class="row" style="margin-top:10px"><div><label>المقاس (اختياري)</label><select id="sz"><option value="">— بدون —</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></div><div><label>اللون</label><input id="cl" list="clist2" placeholder="مثال: أسود"><datalist id="clist2"><option value="أسود"><option value="زيتي"><option value="باذنجاني"><option value="بيج"><option value="أبيض"><option value="رمادي"><option value="كحلي"><option value="أحمر"></datalist></div></div></div>
+<div class="row" style="margin-top:10px"><div><label>عدد القطع (بيتحسب من القطع اللي فوق)</label><input id="qty" type="number" inputmode="decimal" readonly></div></div>
+</div></details>
 
+<details class="acc"><summary>🧵 التطريز</summary><div>
+<div class="card">
+<div><label>ملاحظات التطريز</label><div id="enotes"></div><button class="add" id="addNote" type="button">+ إضافة ملاحظة</button></div>
+<div style="margin-top:12px"><label>صور التطريز المطلوب (لحد ٦ صور، اختار صورة كل مرة)</label><div id="eimgs" class="ths"></div><input type="file" id="eimg-in" accept="image/*"></div>
+</div></details>
+
+<details class="acc"><summary>💸 التكلفة</summary><div>
 <div class="card"><h2>سعر الهودي</h2>
 <div><label>سعر القطعة (ج)</label><input id="c1" type="number" inputmode="decimal"></div>
 <div id="pre-c1" class="pre"></div></div>
-
-<div class="card"><h2>التطريز</h2>
+<div class="card"><h2>سعر التطريز</h2>
 <div><label>سعر التطريز (ج)</label><input id="c2" type="number" inputmode="decimal"></div>
-<div id="pre-c2" class="pre"></div>
-<div style="margin-top:12px"><label>ملاحظات التطريز</label><div id="enotes"></div><button class="add" id="addNote" type="button">+ إضافة ملاحظة</button></div>
-<div style="margin-top:12px"><label>صور التطريز المطلوب (لحد ٦ صور، اختار صورة كل مرة)</label><div id="eimgs" class="ths"></div><input type="file" id="eimg-in" accept="image/*"></div></div>
-
+<div id="pre-c2" class="pre"></div></div>
 <div class="card"><h2>المواصلات (إجمالي الطلب)</h2>
 <div id="legs"></div><button class="add" id="addLeg" type="button">+ إضافة مواصلة</button>
 <div class="sub">إجمالي المواصلات: <b id="tr">0</b> ج</div></div>
+<div class="card"><h2>مصروف الإعلانات</h2>
+<div><label>مصروف الإعلانات على الأوردر ده (ج)</label><input id="ads" type="number" inputmode="decimal"></div>
+<div class="sub">نصيب القطعة: <b id="adp">0</b> ج</div></div>
+</div></details>
 
-<div class="card"><details><summary><b>اشتراك شوبيفاي (اختياري)</b></summary><div style="margin-top:10px">
-<div class="plan"><button type="button" data-usd="39">شهري ٣٩$</button><button type="button" data-usd="29">سنوي ٢٩$/شهر</button><button type="button" data-usd="1">عرض أول ٣ شهور ١$</button></div>
-<div class="row"><div><label>السعر بالدولار / شهر</label><input id="usd" type="number" inputmode="decimal"></div><div><label>سعر الدولار بالجنيه</label><input id="rate" type="number" inputmode="decimal"></div></div>
-<div class="row" style="margin-top:10px"><div><label>عدد القطع المتوقع بيعها في الشهر</label><input id="mp" type="number" inputmode="decimal"></div></div>
-<div class="sub">الاشتراك بالجنيه: <b id="shm">0</b> ج/شهر — نصيب القطعة: <b id="shp">0</b> ج</div></div></details></div>
-
+<details class="acc"><summary>💰 البيع والدفع</summary><div>
 <div class="card"><h2>سعر البيع</h2>
 <div class="row"><div><label>سعر بيع القطعة (ج)</label><input id="sp" type="number" inputmode="decimal"></div><div><label>إجمالي الأوردر (ج)</label><input id="spt" type="number" inputmode="decimal"></div></div>
-<div class="sub" id="spr"></div>
-</div>
-
+<div class="sub" id="spr"></div></div>
 <div class="card"><h2>الديبوزيت والمتبقي</h2>
 <div class="row"><div><label>الديبوزيت المدفوع (ج)</label><input id="dp" type="number" inputmode="decimal"></div></div>
 <div class="sub" id="dpr"></div></div>
-
+<div class="card">
+<div class="row"><div><label>تاريخ الطلب</label><input id="cd" type="date"></div><div id="stbox" hidden><label>الحالة</label><select id="cs"></select></div></div>
+<label class="cfl"><input id="cfm" type="checkbox"><span>✅ مؤكد: العميل دفع ديبوزيت وبدأنا التنفيذ</span></label>
+<div class="sub">الاستلام المتوقع (أسبوع لـ ٣ أسابيع): من <b id="cf">-</b> إلى <b id="ct">-</b></div></div>
+</div></details>
 <div class="tot">
 <div class="l"><span>القطعة</span><span id="t1">0</span></div>
 <div class="l"><span>التطريز</span><span id="t2">0</span></div>
 <div class="l"><span>المواصلات (نصيب القطعة)</span><span id="t3">0</span></div>
-<div class="l"><span>شوبيفاي (نصيب القطعة)</span><span id="t4">0</span></div>
+<div class="l"><span>الإعلانات (نصيب القطعة)</span><span id="t4">0</span></div>
 <div class="l"><span>تكلفة القطعة الواحدة</span><span id="tk">0</span></div>
 <div class="l"><span id="tpl">سعر بيع القطعة</span><span id="tp">0</span></div>
 <div class="big"><span id="tl">الإجمالي</span><span id="tt">0 ج</span></div>
 <div class="l" style="margin-top:6px"><span>إجمالي الربح</span><span id="tg">0 ج</span></div>
 </div>
-<p class="note">التكلفة = سعر القطعة + التطريز + المواصلات + نصيب شوبيفاي. الربح = سعر البيع اللي بتكتبه ناقص التكلفة. مفيش أي نسبة بتتضاف لوحدها، ومفيش رأس مال داخل في أي حساب.</p>
+<p class="note">التكلفة = سعر القطعة + التطريز + المواصلات + الإعلانات. الربح = سعر البيع اللي بتكتبه ناقص التكلفة. مفيش أي نسبة بتتضاف لوحدها، ومفيش رأس مال داخل في أي حساب.</p>
 </div>
 </div>
 <button class="add solid" id="save-new" type="button">تسجيل الطلب</button>
@@ -288,6 +295,11 @@ body[data-role=emb] .tabs,body[data-role=emb] #hd-set{display:none!important}
 <h1>الإعدادات</h1>
 <div id="acct"></div><button class="add" id="go-part" type="button" style="margin-bottom:10px">🤝 الشراكة والأرباح</button>
 
+<div class="card"><h2>📣 مصروف الإعلانات الافتراضي</h2>
+<div class="sub" style="margin:0 0 8px">بيتحط لوحده في كل طلب جديد، وتقدر تغيّره أو تشيله لكل طلب لوحده.</div>
+<label>المبلغ (ج)</label><input id="ads-def" type="number" inputmode="decimal">
+<button class="add solid" id="ads-save" type="button" style="margin-top:10px">حفظ المبلغ</button></div>
+
 <div class="card"><h2>☁️ المزامنة التلقائية</h2>
 <div class="sub" style="margin:0 0 8px">بتدخل البيانات دي <b>مرة واحدة بس</b> على كل جهاز، وبعدها المزامنة بتشتغل لوحدها (من غير إيميل ولا باسورد ولا ضغط).</div>
 <label>Project URL</label><input id="sb-url" dir="ltr" placeholder="https://xxxx.supabase.co" style="text-align:left" autocapitalize="off">
@@ -329,8 +341,8 @@ body[data-role=emb] .tabs,body[data-role=emb] #hd-set{display:none!important}
 (function(root){
 function f(x){return (Math.round(x*100)/100).toLocaleString('ar-EG',{maximumFractionDigits:2})}
 var ST=['جديد','جاري التنفيذ','تم الشحن','تم الاستلام'];
-function compute(o){var q=Math.max(o.qty||1,1),tr=o.legs.reduce(function(s,l){return s+(parseFloat(l.a)||0)},0),shm=(o.usd||0)*(o.rate||0),shp=shm/Math.max(o.mp||1,1),trp=tr/q,cpp=(o.c1||0)+(o.c2||0)+trp+shp,cost=cpp*q,sp=o.sp||0,per=sp>0?sp:cpp,total=per*q,profit=total-cost,dp=o.dp||0;return{q:q,s1:o.c1||0,s2:o.c2||0,tr:tr,trp:trp,shm:shm,shp:shp,cpp:cpp,cost:cost,per:per,total:total,profit:profit,sp:sp,arev:total,aprofit:profit,due:total,dep:dp,rem:total-dp}}
-var FL=[['n','اسم العميل'],['ph','الموبايل'],['o','الطلب'],['d','تاريخ الطلب'],['qty','عدد القطع'],['c1','سعر القطعة'],['c2','سعر التطريز'],['usd','اشتراك شوبيفاي $'],['rate','سعر الدولار'],['mp','قطع الشهر المتوقعة']];
+function compute(o){var q=Math.max(o.qty||1,1),tr=o.legs.reduce(function(s,l){return s+(parseFloat(l.a)||0)},0),trp=tr/q,ads=o.ads||0,adp=ads/q,cpp=(o.c1||0)+(o.c2||0)+trp+adp,cost=cpp*q,sp=o.sp||0,per=sp>0?sp:cpp,total=per*q,profit=total-cost,dp=o.dp||0;return{q:q,s1:o.c1||0,s2:o.c2||0,tr:tr,trp:trp,ads:ads,adp:adp,shm:0,shp:0,cpp:cpp,cost:cost,per:per,total:total,profit:profit,sp:sp,arev:total,aprofit:profit,due:total,dep:dp,rem:total-dp}}
+var FL=[['n','اسم العميل'],['ph','الموبايل'],['o','الطلب'],['d','تاريخ الطلب'],['qty','عدد القطع'],['c1','سعر القطعة'],['c2','سعر التطريز'],['ads','مصروف الإعلانات']];
 function sh(v){return typeof v==='number'?f(v):(v===''?'فاضي':v)}
 function lt(a){return a.legs.map(function(l){return l.n+' '+f(l.a)}).join('، ')||'بدون'}
 function diff(a,b){var out=[];FL.forEach(function(k){if(String(a[k[0]])!==String(b[k[0]]))out.push(k[1]+': من '+sh(a[k[0]])+' إلى '+sh(b[k[0]]))});
@@ -364,18 +376,18 @@ function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(k==='ord_v2'||
 function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2200)}
 
 var ords=ld('ord_v2',null),logs=ld('log_v2',[]),legs=[],notes=[],imgs=[],EID=null,mode='new',draft=ld('draft_v2',null);
-if(!ords){ords=ld('cust_v1',[]).map(function(c){return{id:c.id,n:c.n,ph:c.p||'',o:(c.o||'')+(c.pr?' — '+c.pr+' ج':''),d:c.d,st:c.st||0,qty:1,c1:0,c2:0,legs:[],usd:29,rate:50,mp:30,created:c.id,updated:c.id}});sv('ord_v2',ords)}
+if(!ords){ords=ld('cust_v1',[]).map(function(c){return{id:c.id,n:c.n,ph:c.p||'',o:(c.o||'')+(c.pr?' — '+c.pr+' ج':''),d:c.d,st:c.st||0,qty:1,c1:0,c2:0,legs:[],created:c.id,updated:c.id}});sv('ord_v2',ords)}
 $('cs').innerHTML=ST.map(function(s,i){return '<option value="'+i+'">'+s+'</option>'}).join('');
 
-function DEF(){var c=ld('cfg_v2',{});function g(k,v){return typeof c[k]==='number'?c[k]:v}return{n:'',ph:'',o:'',d:iso(new Date()),st:0,qty:1,c1:g('c1',0),c2:g('c2',0),legs:[],usd:g('usd',29),rate:g('rate',50),mp:g('mp',30)}}
+function DEF(){var c=ld('cfg_v2',{});function g(k,v){return typeof c[k]==='number'?c[k]:v}return{n:'',ph:'',o:'',d:iso(new Date()),st:0,qty:1,c1:g('c1',0),c2:g('c2',0),ads:g('ads',0),legs:[]}}
 function drawLegs(){$('legs').innerHTML=legs.map(function(l,i){return '<div class="leg"><div class="n"><label>البيان</label><input data-i="'+i+'" data-lk="n" value="'+esc(l.n)+'"></div><div class="a"><label>المبلغ (ج)</label><input type="number" inputmode="decimal" data-i="'+i+'" data-lk="a" value="'+l.a+'"></div><button class="x" type="button" data-del="'+i+'" aria-label="حذف">×</button></div>'}).join('')}
-function read0(){return{n:$('cn').value.trim(),ph:$('cp').value.trim(),ig:$('ig').value.trim().replace(/^@+/,''),o:$('co').value.trim(),sz:$('sz').value,cl:$('cl').value.trim(),ad:$('ca').value.trim(),d:$('cd').value||iso(new Date()),st:+$('cs').value||0,qty:Math.max(num('qty'),1),c1:num('c1'),c2:num('c2'),sp:num('sp'),dp:num('dp'),cf:$('cfm').checked,en:notes.map(function(x){return x.trim()}).filter(Boolean),im:imgs.slice(),legs:legs.map(function(l){return{n:l.n,a:parseFloat(l.a)||0}}).filter(function(l){return l.a!==0}),usd:num('usd'),rate:num('rate'),mp:Math.max(num('mp'),1)}}
+function read0(){return{n:$('cn').value.trim(),ph:$('cp').value.trim(),ig:$('ig').value.trim().replace(/^@+/,''),o:$('co').value.trim(),sz:$('sz').value,cl:$('cl').value.trim(),ad:$('ca').value.trim(),d:$('cd').value||iso(new Date()),st:+$('cs').value||0,qty:Math.max(num('qty'),1),c1:num('c1'),c2:num('c2'),sp:num('sp'),dp:num('dp'),cf:$('cfm').checked,en:notes.map(function(x){return x.trim()}).filter(Boolean),im:imgs.slice(),legs:legs.map(function(l){return{n:l.n,a:parseFloat(l.a)||0}}).filter(function(l){return l.a!==0}),ads:num('ads')}}
 function win(){var s=$('cd').value;$('cf').textContent=s?fd(plus(s,7)):'-';$('ct').textContent=s?fd(plus(s,21)):'-'}
-function calc(){spFix();var o=read(),r=compute(o),k,T={tr:r.tr,shm:r.shm,shp:r.shp},U={t1:o.c1,t2:o.c2,t3:r.trp,t4:r.shp,tp:r.per,tk:r.cpp,tt:r.total,tg:r.profit};
+function calc(){spFix();var o=read(),r=compute(o),k,T={tr:r.tr},U={t1:o.c1,t2:o.c2,t3:r.trp,t4:r.adp,tp:r.per,tk:r.cpp,tt:r.total,tg:r.profit};
 for(k in T)$(k).textContent=f(T[k]);for(k in U)$(k).textContent=f(U[k])+' ج';
 
  $('tl').textContent=r.sp>0?'الإجمالي (بسعر البيع)':'الإجمالي (تكلفة — اكتب سعر البيع)';$('tpl').textContent='سعر بيع القطعة';
-document.querySelectorAll('.plan button').forEach(function(b){b.classList.toggle('on',+b.dataset.usd===o.usd)});
+$('adp').textContent=f(r.adp)+' ج';
  var xs=$('spr');if(r.sp>0)xs.innerHTML=spHTML(r);else xs.textContent='اكتب سعر البيع اللي اتفقت عليه — مفيش أي نسبة بتتضاف لوحدها.';
 $('dpr').innerHTML=dpHTML(r);
 
@@ -387,7 +399,7 @@ function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new I
 function drawNotes(){$('enotes').innerHTML=notes.map(function(t,i){return '<div class="leg"><div class="n" style="flex:1"><input data-ni="'+i+'" value="'+esc(t)+'" placeholder="مثال: لون الخيط دهبي، مكان التطريز الصدر، المقاس ١٠ سم"></div><button class="x" type="button" data-ndel="'+i+'" aria-label="حذف">×</button></div>'}).join('')}
 function spHTML(r){function k(a,b){return '<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>'}var d=r.sp-r.cpp;
  return k('إجمالي البيع',f(r.arev)+' ج')+k('ربحك',f(r.aprofit)+' ج (للقطعة '+f(r.aprofit/r.q)+' ج)')+k('الفرق عن التكلفة للقطعة',(d>0?'+':'')+f(d)+' ج')}
-function fill0(o){$('cn').value=o.n;$('cp').value=o.ph;$('ig').value=o.ig||'';$('co').value=o.o;$('ca').value=o.ad||'';$('sz').value=o.sz||'';$('cl').value=o.cl||'';$('cd').value=o.d;$('cs').value=o.st;['qty','c1','c2','usd','rate','mp'].forEach(function(k){$(k).value=o[k]});SPF='sp';$('sp').value=o.sp||'';$('spt').value='';$('dp').value=o.dp||'';$('cfm').checked=!!o.cf;legs=o.legs.length?o.legs.map(function(l){return{n:l.n,a:l.a}}):[{n:'مواصلة ١',a:0}];notes=(o.en||[]).slice();drawNotes();imgs=(o.im||[]).slice();drawImgs();drawLegs();win();calc()}
+function fill0(o){$('cn').value=o.n;$('cp').value=o.ph;$('ig').value=o.ig||'';$('co').value=o.o;$('ca').value=o.ad||'';$('sz').value=o.sz||'';$('cl').value=o.cl||'';$('cd').value=o.d;$('cs').value=o.st;['qty','c1','c2'].forEach(function(k){$(k).value=o[k]});$('ads').value=o.ads||'';SPF='sp';$('sp').value=o.sp||'';$('spt').value='';$('dp').value=o.dp||'';$('cfm').checked=!!o.cf;legs=o.legs.length?o.legs.map(function(l){return{n:l.n,a:l.a}}):[{n:'مواصلة ١',a:0}];notes=(o.en||[]).slice();drawNotes();imgs=(o.im||[]).slice();drawImgs();drawLegs();win();calc()}
 
 function show0(v){
  if(mode==='new'&&v!=='new')draft=read();
@@ -397,7 +409,7 @@ function show0(v){
  if(v==='new'&&mode!=='new')fill(draft||DEF());
  mode=v;
  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===(v==='new'||v==='stats'||v==='set'||v==='mv'||v==='inv'||v==='home'||v==='part'?v:'list'))});
- if(v==='list')drawList();if(v==='stats')drawStats();if(v==='mv')drawMv();if(v==='inv')drawInv();if(v==='home')drawHome();if(v!=='part')PU=(ROLE==='admin');if(v==='part')drawPart();
+ if(v==='list')drawList();if(v==='stats')drawStats();if(v==='mv')drawMv();if(v==='inv')drawInv();if(v==='home')drawHome();if(v!=='part')PU=(ROLE==='admin');if(v==='part')drawPart();if(v==='set'&&$('ads-def'))$('ads-def').value=ld('cfg_v2',{}).ads||'';
  window.scrollTo(0,0)}
 
 var TL={new:'طلب جديد',edit:'تعديل طلب',st:'تغيير حالة',del:'حذف طلب',cf:'تأكيد طلب',mv:'حركة جديدة',mvdel:'حذف حركة'};
@@ -415,7 +427,7 @@ function dt(o){var r=compute(o);function k(a,b){return '<div class="kv"><span>'+
  return k('القطعة',f(o.c1)+' ج')+k('التطريز',f(o.c2)+' ج')
 
  +(o.c2>0||embPaid(o.id)>0?k('دفعت للمطرّز',f(embPaid(o.id))+' ج من '+f(o.c2*r.q)+' ج'):'')+k('المواصلات',(o.legs.map(function(l){return esc(l.n)+' '+f(l.a)}).join('، ')||'—')+' = '+f(r.tr)+' ج (للقطعة '+f(r.trp)+')')
- +k('شوبيفاي',f(o.usd)+'$ × '+f(o.rate)+' ÷ '+f(o.mp)+' قطعة = '+f(r.shp)+' ج للقطعة')
+ +k('الإعلانات',f(r.ads)+' ج (للقطعة '+f(r.adp)+')')
  +k('تكلفة القطعة الواحدة',f(r.cpp)+' ج')+k('عدد القطع',f(r.q))
  +(o.sp>0?k('سعر بيع القطعة',f(r.per)+' ج'):k('سعر بيع القطعة','لسه محددش'))+k('الإجمالي',f(r.total)+' ج')+k('إجمالي الربح',f(r.profit)+' ج')+k('المطلوب من العميل',f(r.due)+' ج')+k('الديبوزيت',f(r.dep)+' ج')+k('المتبقي',f(r.rem)+' ج')}
 
@@ -699,6 +711,7 @@ function moneyCard(){function K(a,b,c){return '<div class="kv"><span>'+a+khint(a
 document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.id==='ls-new'){show('new')}
  else if(t.id==='go-part'){show('part')}
+ else if(t.id==='ads-save'){var cf1=ld('cfg_v2',{});cf1.ads=Math.max(parseFloat($('ads-def').value)||0,0);if(sv('cfg_v2',cf1))toast('اتحفظ ✅ — بيتطبق على الطلبات الجديدة');else toast('مقدرتش أحفظ')}
  else if(t.id==='qa-go'){var a=parseFloat($('qa-a').value);if(!(a>0)){toast('اكتب المبلغ');return}var id=Date.now();mv.push({id:id,ts:id,d:iso(new Date()),k:$('qa-k').value,a:a,oid:null,t:$('qa-n').value.trim()});sv('mv_v1',mv);toast('اتسجل ✅');drawHome();var q=$('qa');if(q)q.open=false}
  else if(t.id==='rc-go'){var v=parseFloat($('rc-v').value);if(isNaN(v)){toast('اكتب اللي معاك');return}var d2=Math.round((LASTCASH-v)*100)/100,m2=$('rc-msg');
   if(Math.abs(d2)<1)m2.innerHTML='✅ مطابق. اللي في البرنامج هو اللي معاك.';
@@ -870,14 +883,14 @@ function drawStats(){
  var h='<div class="chips">'+PC.map(function(c){return '<button type="button" class="chip'+(per===c[0]?' on':'')+'" data-per="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
  h+='<div class="kpis">'+K('إجمالي المبيعات',f(rev)+' ج')+K('إجمالي الربح',f(pf)+' ج','var(--good)')+K('المتبقي عند العملاء',f(rem)+' ج','var(--bad)')+K('اتحصّل',f(paid)+' ج')+K('طلبات متأخرة',f(late),late?'var(--bad)':'')+'</div>';
  var M=[];for(var i=5;i>=0;i--){var d0=new Date(n.getFullYear(),n.getMonth()-i,1),key=iso(d0).slice(0,7),ms=all.filter(function(x){return x.o.d.slice(0,7)===key});M.push({l:d0.toLocaleDateString('ar-EG',{month:'short'}),rev:sumBy(ms,function(x){return x.r.due}),pf:sumBy(ms,function(x){return x.pf})})}
- h+='<div class="card"><h2>الفلوس رايحة فين؟</h2>'+donut([{l:'الهودي',v:sumBy(S,function(x){return x.o.c1*x.r.q}),c:'#2f6fed'},{l:'التطريز',v:sumBy(S,function(x){return x.o.c2*x.r.q}),c:'#8a5cf6'},{l:'المواصلات',v:sumBy(S,function(x){return x.r.tr}),c:'#e0a100'},{l:'شوبيفاي',v:sumBy(S,function(x){return x.r.shp*x.r.q}),c:'#e5484d'},{l:'الربح',v:Math.max(pf,0),c:'#1a9d5c'}],['المبيعات',ab(rev)],' ج')+'</div>';
+ h+='<div class="card"><h2>الفلوس رايحة فين؟</h2>'+donut([{l:'الهودي',v:sumBy(S,function(x){return x.o.c1*x.r.q}),c:'#2f6fed'},{l:'التطريز',v:sumBy(S,function(x){return x.o.c2*x.r.q}),c:'#8a5cf6'},{l:'المواصلات',v:sumBy(S,function(x){return x.r.tr}),c:'#e0a100'},{l:'الإعلانات',v:sumBy(S,function(x){return x.r.ads}),c:'#e5484d'},{l:'الربح',v:Math.max(pf,0),c:'#1a9d5c'}],['المبيعات',ab(rev)],' ج')+'</div>';
  var ms={},mc={};S.forEach(function(x){if(x.o.pcs&&x.o.pcs.length)x.o.pcs.forEach(function(p){var c=(p.cl||'').trim();if(p.sz)ms[p.sz]=(ms[p.sz]||0)+p.q;if(c)mc[c]=(mc[c]||0)+p.q});else{var z=x.o.sz,c=(x.o.cl||'').trim();if(z)ms[z]=(ms[z]||0)+x.r.q;if(c)mc[c]=(mc[c]||0)+x.r.q}});
  h+='<div class="card"><details><summary>المقاسات والألوان الأكتر طلبًا</summary><h2 style="margin-top:10px">المقاسات</h2>'+hbars(ms)+'<h2 style="margin-top:10px">الألوان</h2>'+hbars(mc)+'</details></div>';
  $('stats').innerHTML=h}
 function hbars(m){var k=Object.keys(m).sort(function(a,b){return m[b]-m[a]}),mx=Math.max.apply(null,k.map(function(x){return m[x]}).concat([1]));return k.length?k.map(function(x){return '<div class="hb"><span>'+esc(x)+'</span><i style="width:'+Math.round(m[x]/mx*100)+'%"></i><b>'+f(m[x])+'</b></div>'}).join(''):'<p class="note">لسه مفيش بيانات (اختار مقاس ولون في الطلبات).</p>'}
 
 function saveNew(){var o=read();if(!o.n){$('cn').focus();toast('اكتب اسم العميل');return}
- o.id=Date.now();o.created=o.id;o.updated=o.id;ords.push(o);if(!sv('ord_v2',ords)){ords.pop();toast('المساحة امتلت. قلّل الصور أو خد نسخة احتياطية');return}sv('cfg_v2',{c1:o.c1,c2:o.c2,usd:o.usd,rate:o.rate,mp:o.mp});
+ o.id=Date.now();o.created=o.id;o.updated=o.id;ords.push(o);if(!sv('ord_v2',ords)){ords.pop();toast('المساحة امتلت. قلّل الصور أو خد نسخة احتياطية');return}var cg=ld('cfg_v2',{});cg.c1=o.c1;cg.c2=o.c2;sv('cfg_v2',cg);
  addLog('new',o,['الطلب: '+(o.o||'—'),'الإجمالي: '+f(compute(o).due)+' ج','الاستلام: من '+fd(plus(o.d,7))+' إلى '+fd(plus(o.d,21))]);
  fill(DEF());show('list');toast('الطلب اتسجل واتحفظ في الطلبات')}
 function openEdit(id){var o=ords.filter(function(x){return x.id===id})[0];if(!o)return;EID=id;show('edit');fill(o);$('del-edit').textContent='حذف الطلب'}
@@ -905,7 +918,6 @@ document.addEventListener('click',function(e){var t=e.target.closest('button');i
  else if(d.ndel!==undefined){notes.splice(+d.ndel,1);drawNotes();calc()}
  else if(t.id==='addLeg'){legs.push({n:'مواصلة '+(legs.length+1),a:0});drawLegs();calc()}
  else if(d.del!==undefined){legs.splice(+d.del,1);drawLegs();calc()}
- else if(d.usd){$('usd').value=d.usd;calc()}
  else if(d.flt){flt=d.flt;drawList()}
   else if(d.vw){vw=d.vw;drawList()}
  else if(d.per){per=d.per;drawStats()}
